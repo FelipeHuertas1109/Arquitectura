@@ -1,13 +1,15 @@
 namespace PatronesDiseno.Ej1_DescuentosComposite;
 
 /// <summary>
-/// Estrategia que elige el descuento mínimo (beneficio para la empresa)
+/// Estrategia que elige el menor descuento (beneficio para la empresa).
+/// Como Calcular() devuelve el monto final, el menor descuento es el monto MÁXIMO.
 /// </summary>
 public class EstrategiaMenorEmpresa : IEstrategiaCombinacion
 {
     public decimal Combinar(IEnumerable<decimal> descuentosCalculados)
     {
-        return descuentosCalculados.Any() ? descuentosCalculados.Min() : 0m;
+        // La empresa quiere cobrar más → seleccionar el monto más alto
+        return descuentosCalculados.Any() ? descuentosCalculados.Max() : 0m;
     }
 }
 
