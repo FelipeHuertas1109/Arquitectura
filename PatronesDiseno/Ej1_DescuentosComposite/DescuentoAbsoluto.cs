@@ -11,7 +11,6 @@ public class DescuentoAbsoluto : IDescuento
 
     public decimal Calcular(decimal monto, Cliente cliente)
     {
-        // Restar ValorAbsoluto sin quedar negativo
         decimal resultado = monto - ValorAbsoluto;
         return resultado < 0 ? 0m : resultado;
     }

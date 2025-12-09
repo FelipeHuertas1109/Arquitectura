@@ -6,7 +6,6 @@ public static class DemoEj2
     {
         Console.WriteLine("=== Ejercicio 2: Personas (Chain of Responsibility + Builder + Factory) ===\n");
 
-        // Crear personas usando Factory y Builder
         var factory = new PersonaFactory();
 
         var personas = new List<Persona>
@@ -18,16 +17,13 @@ public static class DemoEj2
             factory.CrearEmpleado("Laura Sánchez", "Gerente de Proyectos", 8_000_000m)
         };
 
-        // Configurar cadena de responsabilidad
         var handlerMatricula = new CalcularMatriculaHandler();
         var handlerRecibo = new GenerarReciboMatriculaHandler();
         var handlerSalario = new PagarSalarioHandler();
 
-        // Encadenar handlers: Matrícula -> Recibo -> Salario
         handlerMatricula.SetSiguiente(handlerRecibo);
         handlerRecibo.SetSiguiente(handlerSalario);
 
-        // Procesar todas las personas por la cadena
         Console.WriteLine("Procesando personas:\n");
         foreach (var persona in personas)
         {

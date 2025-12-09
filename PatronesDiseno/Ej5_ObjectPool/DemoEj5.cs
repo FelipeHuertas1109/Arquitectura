@@ -6,13 +6,11 @@ public static class DemoEj5
     {
         Console.WriteLine("=== Ejercicio 5: Object Pool Genérico ===\n");
 
-        // Crear pools con límite de 3 objetos cada uno
         var poolArchivos = new PoolArchivos(3);
         var poolPeticiones = new PoolPeticiones(3);
 
         Console.WriteLine("--- Pool de Archivos (máx: 3) ---\n");
 
-        // Obtener archivos
         Console.WriteLine("Obteniendo 3 archivos:");
         var archivo1 = poolArchivos.Obtener();
         archivo1.Nombre = "documento.txt";
@@ -28,7 +26,6 @@ public static class DemoEj5
 
         Console.WriteLine($"\nEstado del pool: {poolArchivos.EnUso} en uso, {poolArchivos.Disponibles} disponibles\n");
 
-        // Intentar obtener uno más (debería fallar)
         Console.WriteLine("Intentando obtener un 4to archivo (pool lleno):");
         try
         {
@@ -39,20 +36,17 @@ public static class DemoEj5
             Console.WriteLine($"  ❌ Error: {ex.Message}\n");
         }
 
-        // Liberar un archivo
         Console.WriteLine("Liberando archivo1:");
         poolArchivos.Liberar(archivo1);
 
         Console.WriteLine($"\nEstado del pool: {poolArchivos.EnUso} en uso, {poolArchivos.Disponibles} disponibles\n");
 
-        // Ahora sí podemos obtener otro
         Console.WriteLine("Obteniendo nuevo archivo (reutiliza el liberado):");
         var archivoNuevo = poolArchivos.Obtener();
         archivoNuevo.Nombre = "nuevo.txt";
 
         Console.WriteLine("\n--- Pool de Peticiones (máx: 3) ---\n");
 
-        // Demostrar pool de peticiones
         Console.WriteLine("Obteniendo 2 peticiones:");
         var pet1 = poolPeticiones.Obtener();
         pet1.Configurar("https://api.example.com/users", "GET");

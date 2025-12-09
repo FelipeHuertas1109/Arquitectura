@@ -12,7 +12,6 @@ public static class DemoEj1
         Console.WriteLine($"Cliente: {cliente.Nombre}, Edad: {cliente.Edad}");
         Console.WriteLine($"Monto original: {monto:C}\n");
 
-        // Estrategia Cliente (mayor beneficio)
         var descuentoCliente = DescuentoFactory.Instance.CrearEstrategiaCliente();
         decimal totalCliente = descuentoCliente.Calcular(monto, cliente);
 
@@ -20,7 +19,6 @@ public static class DemoEj1
         Console.WriteLine($"Monto con descuento: {totalCliente:C}");
         Console.WriteLine($"Ahorro: {monto - totalCliente:C}\n");
 
-        // Estrategia Empresa (menor descuento)
         var descuentoEmpresa = DescuentoFactory.Instance.CrearEstrategiaEmpresa();
         decimal totalEmpresa = descuentoEmpresa.Calcular(monto, cliente);
 

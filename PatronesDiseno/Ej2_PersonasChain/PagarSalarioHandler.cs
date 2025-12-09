@@ -6,8 +6,7 @@ public class PagarSalarioHandler : HandlerOperacion
     {
         if (persona is Empleado emp)
         {
-            // Lógica de pago de salario
-            decimal salarioNeto = emp.SalarioBase * 0.88m; // Descuentos de ley (12%)
+            decimal salarioNeto = emp.SalarioBase * 0.88m;
             
             Console.WriteLine($"  [Nómina] Empleado {emp.Nombre} ({emp.Cargo}):");
             Console.WriteLine($"           Salario Base: {emp.SalarioBase:C}");

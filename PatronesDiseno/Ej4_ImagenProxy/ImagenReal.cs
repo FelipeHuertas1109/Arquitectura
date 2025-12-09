@@ -12,10 +12,9 @@ public class ImagenReal : IImagen
 
     public void CargarDesdeRepositorio()
     {
-        // Simular carga desde disco/BD (operación costosa)
         Console.WriteLine($"    [ImagenReal] Cargando '{NombreArchivo}' desde el repositorio...");
-        Thread.Sleep(500); // Simular tiempo de carga
-        Datos = new byte[1024]; // Simular datos cargados
+        Thread.Sleep(500);
+        Datos = new byte[1024];
         Console.WriteLine($"    [ImagenReal] '{NombreArchivo}' cargada exitosamente ({Datos.Length} bytes).");
     }
 

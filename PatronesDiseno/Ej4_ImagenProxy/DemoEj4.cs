@@ -9,7 +9,6 @@ public static class DemoEj4
         var cache = new CacheImagenes();
         var repositorio = new RepositorioImagenes();
 
-        // Crear proxies de imágenes
         var imagenes = new List<IImagen>
         {
             new ImagenProxy("foto1.jpg", cache, repositorio),
@@ -33,7 +32,6 @@ public static class DemoEj4
             Console.WriteLine();
         }
 
-        // Probar con imagen que no existe
         Console.WriteLine("=== Intentar cargar imagen inexistente ===\n");
         var imagenNoExiste = new ImagenProxy("noexiste.jpg", cache, repositorio);
         imagenNoExiste.Mostrar();

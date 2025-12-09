@@ -11,7 +11,6 @@ public class DescuentoPorcentajeFijo : IDescuento
 
     public decimal Calcular(decimal monto, Cliente cliente)
     {
-        // Aplica el porcentaje de descuento
         decimal descuento = monto * (Porcentaje / 100m);
         return monto - descuento;
     }

@@ -8,7 +8,6 @@ public static class DemoEj3
 
         var factory = FiguraFactory.Instance;
 
-        // Crear figuras: 2 rectángulos, 3 círculos, 3 triángulos
         var figuras = new List<FiguraGeometrica>
         {
             factory.CrearRectangulo(5, 3),
@@ -23,12 +22,10 @@ public static class DemoEj3
 
         Console.WriteLine($"Se crearon {figuras.Count} figuras.\n");
 
-        // Crear comandos
         var cmdNombres = new CmdImprimirNombres();
         var cmdAreas = new CmdCalcularAreas();
         var cmdPromedio = new CmdPromedioAreas();
 
-        // Usar GestorComandos para ejecutarlos
         var gestor = new GestorComandos();
         gestor.AgregarComando(cmdNombres);
         gestor.AgregarComando(cmdAreas);
